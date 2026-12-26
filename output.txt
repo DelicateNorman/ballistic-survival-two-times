@@ -1,0 +1,10 @@
+Verified lower and upper comparison masses
+0.0211667304343912491945103 0.0211667304343912491945104 0.0240389363531811841584886 0.0240389363531811841584887
+Rejected all four inward endpoint shifts
+Quadrature 0.0211667304343912491945103304749344
+Quadrature 0.0240389363531811841584886834384654
+Exact no-exit and static marking identities 44281 weighted words
+Exact no-exit and static marking identities 44281 weighted words
+Exact endpoint indicators 98415
+Exact endpoint indicators 98415
+Same isolated interior outcome, opposite later survival [False, True]

@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Two-time survival in ballistic annihilation},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}STATISTICAL PHYSICS \quad / \quad BALLISTIC ANNIHILATION}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ddel}{\delta_0}
+\newcommand{\la}{\lambda}
+\newcommand{\eea}{\alpha}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\Bcal}{\mathcal B}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad CRITICAL KINETICS}\par
+{\Huge\bfseries\color{ink}Two-time survival in ballistic annihilation\par}
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{An open question about the history of a reacting gas}
+Put a particle at $X_0=0$ on the real line. For $i\in\mathbb Z$, the gaps $X_{i+1}-X_i$ are independent with a common atomless law on $(0,\infty)$ of mean one. Independently assign each particle velocity zero with probability $p=1/4$ and velocity $+1$ or $-1$ with probability $3/8$ each. They move at constant velocity. When two meet, both disappear. Triple meetings have probability zero.
+
+Write $H_i(t)$ for the event that particle $i$ is stationary and still present at time $t$. For $v\ge1$, $T>0$, define the measure on $[0,\infty)$
+\[
+ Q_T^v(A)=T^{1/3}\E\left[\one_{H_0(T)}
+       \sum_{j\ge1}\one_{\{X_j/T\in A\}}\one_{H_j(vT)}\right].
+\]
+The origin particle is sampled with the same velocity law as the others.
+
+\textbf{Question.} For each fixed $v>2$, does $Q_T^v$ converge as $T\to\infty$ to the same locally finite measure for all such gap laws? If so, determine the limit. Convergence means testing against continuous compactly supported functions. An answer may specify a unique limiting law by a convergent construction with error control.
+
+\subt{Partial results}
+We derive the universal limit for $1\le v\le2$ at every separation. For $v>2$ we derive it outside $1<x<v-1$, where $x$ is separation divided by $T$. Inside that interval we give explicit bounds, neither of which is attained on any open subinterval in a subsequential limit.
+
+For instance, for $v=3$ the missing mass $Q_T^3([1,2])$ satisfies
+\[
+ 0.02116673<\liminf_{T\to\infty} Q_T^3([1,2])
+ \ \le\ \limsup_{T\to\infty} Q_T^3([1,2])<0.02403894 .
+\]
+\page{1 \quad First arrivals on the two half-lines}
+We first recall the input from the one-sided problem solved in [1,2]. Write $\nu$ for the gap law, and place particles at successive positive renewal sites, with no particle at zero. Let $F$ be the law of the first arrival time at zero, possibly infinite for a general choice of $p$. Let $S(t)=1-F([0,t])$. For a measure $\mu$ on the nonnegative half-line, write
+\[
+ \widehat\mu(\lambda)=\int\exp(-\lambda x)\,\mu(\dd x),\qquad\lambda>0.
+\]
+Theorem 2 of [1] and Corollary 3 of [2] give, with $f=\widehat F$ and $g=\widehat\nu$,
+\[
+ p g f^4-(1+2p)g f^2+2f-(1-p)g=0.                                  \tag{1}
+\]
+The transform identity accounts for the dependence between the identity of an arriving particle and the random gaps. Replacing the travel time by a sum of independent gaps without an argument would not suffice.
+
+\subt{Critical scale}
+At $p=1/4$, set $h=1-f$ and write (1) as
+\[
+ g h^3(1-h/4)=2 f(1-g).
+\]
+Letting $\lambda\downarrow0$ yields $f(0+)=1$, so the arrival is almost surely finite. The unit mean gives $1-g\sim\lambda$. Put
+\[
+ \alpha=1/3,\qquad a=2^{1/3},\qquad c=\frac a{\Gamma(1-\alpha)} .
+\]
+We have
+\[
+ 1-f(\lambda)\sim a\lambda^\alpha,\qquad S(t)\sim c\,t^{-\alpha}.       \tag{2}
+\]
+The second relation follows from the monotone Tauberian theorem applied to the Laplace transform $(1-f(\lambda))/\lambda$ of $S$. Alternatively the rescaled nonincreasing functions $T^\alpha S(Tx)$ have measures converging by Laplace transforms to $cx^{-\alpha}\dd x$. Bounding their values between averages immediately to the left and right gives pointwise convergence for $x>0$.
+
+In particular $\Pp(H_0(T))=p S(T)^2$. A particle sitting at zero blocks both sides until it disappears.
+\page{2 \quad A finite segment with two targets}
+Fix indices $0,j$ and isolate the $j-1$ interior particles. The endpoints, distance $D=X_j$ apart, will first be treated as observation points. An exit means reaching an endpoint from inside. Define
+\[
+ M=\sum_{j\ge1}\nu^{*j},\qquad F_s(\dd y)=\one_{\{y\le s\}}F(\dd y).
+\]
+Thus $M$ counts separations with at least one gap. It is locally finite since $\widehat M=g/(1-g)$. Allow $F_\infty=F$.
+
+Let $B_{s,t}$ be the measure of $D$, summed over all $j\ge1$, with no left exit through time $s$ and no right exit through time $t$ in the isolated segment. We claim
+\[
+ B_{s,t}=(\ddel-F_s)*(\ddel-F_t)*M .                                  \tag{3}
+\]
+
+\subt{Why the two selected blocks can be multiplied}
+If the first left exit comes from site $k$ then it is a left mover. Existence of this first exit from $k$ depends only on the sites through $k$. No trajectory from its right can catch or cross it before it exits since its speed is maximal. Conversely if it exits first in the prefix, adding the suffix cannot change that fact. Its arrival time is its initial distance from zero.
+
+The analogous statement for the first right exit uses a suffix. If both exits occur their sites have indices $k<l$. Reversed indices would force two successful trajectories to meet, and one particle cannot exit both ways. Conversely the two disjoint tests suffice. Their lengths and velocities are independent, and there is at least one gap between the selected sites. Summing over the intermediate gaps gives $M$. Thus the two single-exit measures are $F_s*M$ and $F_t*M$, and the joint one is $F_s*F_t*M$. Inclusion and exclusion prove (3).
+
+\subt{Further arrivals from a reservoir}
+For the infinite left exterior write $A_i$ for its successive arrival times at zero, ignoring any targets. After a first arrival, sites between it and the target have already exhausted themselves. In fact the first successful right mover separates all sites initially behind it from all sites ahead until arrival. The remaining particles behind it evolve as on a fresh half-line starting at its own original position. By the prefix test and independence of unused gaps and marks, the increments $A_i-A_{i-1}$ for $A_0=0$ are independent with law $F$. Write $V$ for the first arrival at $D$ from the right exterior. It has the same law and is independent of both the left exterior and the segment.
+\page{3 \quad Bounds and the long-distance formula}
+For fixed $v\ge1$ set $B=B_{T,vT}$, and write $B(T\dd x)$ for pushforward by $D\mapsto x=D/T$. Define
+\[
+ U_T(\dd x)=p^2 T^\alpha S(vT) S(T)\, B(T\dd x),\qquad
+ L_T(\dd x)=\frac{S(T\max(1,v-x))}{S(T)}\,U_T(\dd x).
+\]
+We have
+\[
+ L_T\le Q_T^v\le U_T.                                                  \tag{4}
+\]
+
+\subt{Necessary events}
+Take both targets to be stationary, an event with probability $p^2$. Survival requires $A_1>T$, $V>vT$ and no interior exit at the left through $T$. It also requires no isolated interior exit at the right through $vT$, even if the left target disappears just after $T$.
+
+Indeed, a successful right mover starting at $z>0$ has world line $z+t$. A disturbance coming from the left of the segment cannot influence it. Up to any point on that line its backward domain of dependence starts at positions at least $z$, by speed at most one. No signal crosses the right stationary target while that target is alive. Thus if the isolated mover could exit, the right target must have disappeared by that time. This proves the upper bound.
+
+\subt{A sufficient delay}
+In addition require $A_1>vT-D$. Then no incoming trajectory from the left can affect the right endpoint by $vT$. The left target may still be lost to a particle coming from inside. Such a departure at zero does not affect any remaining interior trajectory in the absence of incoming particles. With the right exterior also excluded until $vT$, these conditions suffice. Independence of the exterior gaps for every fixed $j$ gives the lower bound.
+
+At $x\ge v-1$ the bounds agree exactly. The unresolved influence is confined to a finite range of scaled separations. Even within that range there is another region where the dynamics admit an exact reduction.
+\page{4 \quad The universal comparison measures}
+For $\lambda,s>0$ define
+\[
+ H_s(\lambda)=a\lambda^\alpha+
+      c\alpha\int_s^\infty \ee^{-\lambda y} y^{-1-\alpha}\dd y .
+\]
+By (2) and integration by parts on $[s,\infty)$,
+\[
+ T^\alpha\big(1-\widehat F_{sT}(\lambda/T)\big)\ \longrightarrow\ H_s(\lambda).
+\]
+Indeed the omitted part of the arrival distribution, after scaling time by $1/T$ and mass by $T^\alpha$, has tails converging to $cy^{-\alpha}$ for $y>0$. For the remaining measure, $\widehat M(\lambda/T)\sim T/\lambda$ by the mean gap.
+
+By (3) and $1-2\alpha=\alpha$, we obtain
+\[
+ T^{-\alpha} B_{T,vT}(T\dd x)\ \longrightarrow\ J_{1,v}(\dd x),
+ \qquad \widehat J_{1,v}(\lambda)=H_1(\lambda) H_v(\lambda)/\lambda .     \tag{5}
+\]
+Throughout this note, convergence of locally finite nonnegative measures follows from the stated Laplace transform limits by exponential tilting. At a fixed positive tilt the measures become finite. We have transform convergence including the total masses and the limiting transforms are continuous at that tilt. This also works for joint transforms below with a nonnegative second variable and zero tilt in that variable.
+
+\subt{No atoms at the boundaries}
+Write $b(x)=a^2 x^{-2\alpha}/\Gamma(1-2\alpha)$ and
+$R_s(x)=c\alpha\one_{\{x>s\}}x^{-1-\alpha}$. Expanding the product in (5) gives the density
+\[
+ J_{1,v}(x)=b(x)+[cx^{-\alpha}*(R_1+R_v)](x)+[1*R_1*R_v](x)
+\]
+where convolution of functions uses Lebesgue measure on the half-line and $1$ is the constant function. In particular the limit has no atoms.
+
+Put $K_v=p^2 c^2 v^{-\alpha}$. The limits of $U_T,L_T$ have respective densities
+\[
+ U(x)=K_v J_{1,v}(x),\qquad L(x)=\max(1,v-x)^{-\alpha}U(x).             \tag{6}
+\]
+Monotonicity gives uniform convergence of the rescaled tails on compact positive ranges. By (4) subsequential limits of $Q_T^v$ exist and are absolutely continuous. Their densities lie between $L$ and $U$ almost everywhere. There is no boundary mass at zero or at any positive endpoint.
+\page{5 \quad Counting permanent interior particles}
+Let $\mathcal B=B_{\infty,\infty}$ and refine it to measures $\mathcal B_k$ by requiring exactly $k$ permanent stationary particles in the isolated segment. On the event of no exits, all remaining particles are stationary by time $D$. Every initial mover must either leave the segment or collide by then.
+
+For any $m\ge0$, mark $m$ of the permanent stationary particles in increasing order. Each selected particle separates two independent pieces with no exits. Conversely such pieces, separated by stationary marks, keep every selected mark forever. Hence
+\[
+ \sum_{k\ge0}\binom{k}{m}\mathcal B_k
+     = p^m\mathcal B^{*(m+1)} .                                        \tag{7}
+\]
+Here the unmarked stationary particles are included in the pieces. Every piece, even an empty one, consumes at least one gap.
+
+\subt{Two Laplace variables}
+The transform of $\mathcal B$ is $(1-f)^2\widehat M$. Taking transforms in (7) yields for $0\le z\le1$,
+\[
+ \sum_{k\ge0}z^k\widehat{\mathcal B}_k(\lambda)
+ =\frac{\widehat{\mathcal B}(\lambda)}
+        {1+p(1-z)\widehat{\mathcal B}(\lambda)} .                      \tag{8}
+\]
+For justification expand at $z=1$. For fixed $\lambda>0$ the series on the left is analytic beyond $|z|\le1$ since $k<j$ and $g(\lambda)<1$. Its Taylor coefficients by (7) give the rational formula in a neighborhood of one, then continue along the interval.
+
+Now $T^{-\alpha}\widehat{\mathcal B}(\lambda/T)\to a^2\lambda^{-\alpha}$. Substitution of $z=\exp(-\beta/T^\alpha)$, $\beta\ge0$, gives convergence of
+\[
+ \mathcal M_T(\dd x,\dd r)
+ =T^{-\alpha}\sum_{k\ge0}\mathcal B_k(T\dd x)\,\delta_{k/T^\alpha}(\dd r)
+\]
+to a measure $\mathcal M$ with joint transform
+\[
+ \widehat{\mathcal M}(\lambda,\beta)
+       =\frac1{\lambda^\alpha/a^2+p\beta}.                             \tag{9}
+\]
+The second coordinate is the number of internal absorbers on its natural scale.
+\page{6 \quad Short separations and the exact limit}
+Use independent positive stable variables $Y_r,Z_r$ for $r>0$ defined by
+\[
+ \E\ee^{-\lambda Y_r}=\exp\left(-\frac{r\lambda^\alpha}{pa^2}\right),
+ \qquad \E\ee^{-\lambda Z_r}=\exp(-ar\lambda^\alpha).
+\]
+Set $Z_0=0$. The joint measure in (9) is
+\[
+ \mathcal M(\dd x,\dd r)=p^{-1}\Pp(Y_r\in\dd x)\dd r \qquad(r>0).
+\]
+These distributions exist, for example, by limits of sums of independent arrivals using (2) and a constant rescaling. For $r>0$ they give positive probability to every open subinterval of $(0,\infty)$. One direct check uses the representation of $\lambda^\alpha$ as a positive constant times $\int_0^\infty(1-\ee^{-\lambda z})z^{-1-\alpha}\dd z$. Take a Poisson sum with the corresponding intensity. The expectation of all jumps below a cutoff tends to zero with the cutoff. One larger jump in a chosen interval and no other large jump have positive probability.
+
+\subt{Erosion from the left}
+For $D\le T$, survival of both targets through $T$ requires the isolated segment to have no exits at all. By then it has only stationary particles. Given $k$ of them, require $V>vT$ for the right exterior arrival. The first arrival $A_1>T$ from the left destroys the left target. The next $k$ consume the interior stationary particles in order. The first capable of reaching the right target is number $k+2$, arriving there at $A_{k+2}+D$. Thus the additional exact requirement is $A_{k+2}>vT-D$.
+
+Given $A_1>T$, $A_1/T$ converges to $W$ with $\Pp(W>w)=w^{-\alpha}$ for $w\ge1$. Independently $(A_{k+2}-A_1)/T\Rightarrow Z_r$ whenever $k/T^\alpha\to r$, by the transform $f(\lambda/T)^{k+1}$. Consequently on $0<x<1$,
+\[
+ \boxed{\quad Q_T^v(\dd x)\ \longrightarrow\
+ K_v\int_{r>0}\mathcal M(\dd x,\dd r)\,
+                  \Pp(W+Z_r>v-x) .\quad}                              \tag{10}
+\]
+Here $W$ is independent of $Z_r$. The conditional probability factors converge uniformly on compact sets of $(x,r)$ along the discrete grids by the sequence criterion and continuity of the limiting distribution due to $W$. Tightness after tilting in $x$ handles large $r$ in (9). The prefactor follows from $p^2T^{2\alpha} S(T)S(vT)\to K_v$.
+\page{7 \quad Where the open question begins}
+For $x>v-1$ the limit has density $U(x)$ by Section 3. On $x<1$ we have (10). In any overlap both give $K_v b(x)$ because $W\ge1$ and the convolution corrections in $J_{1,v}$ vanish there. These formulas leave no separation unresolved if $1\le v\le2$, including all endpoints by domination. For $v>2$, the remaining interval is $1<x<v-1$.
+
+\subt{Failure of a tempting reduction}
+One might still try to let $k$ count the permanent interior particles when $D>T$. The following two finite examples have the same empty final isolated interior, yet give opposite decisions. Take $T=100$, $v=3$. Put stationary particles at $0,8,150$, right movers at $-110,-102$ and a left mover at $b=120$ or $140$. Take all other particles far enough away that they have no effect.
+
+\begin{center}
+\includegraphics[width=\linewidth]{survival.png}
+\end{center}
+{\small\textbf{A,B.} World lines for stationary (green), right-moving (blue) and left-moving (red) particles. The dashed line is the earlier observation time. \textbf{C.} The comparison densities of (6). The shading shows the remaining interval of possible values almost everywhere.}
+
+The first arrival kills the origin at time 102. With $b=120$ the interior stationary particle dies at time 112. The second incoming right mover then reaches 150 at time 260. With $b=140$ the second incoming particle hits the interior stationary particle at time 118, before the left mover would have destroyed it at 132. The target at 150 survives through 300. All strict orderings persist under small perturbations.
+
+These trajectories explain the possible importance of collision times inside the segment. A finite example cannot by itself establish a nonuniversal limit.
+\page{8 \quad Both bounds leave room}
+We prove a strictness result for every open subinterval of the missing range. Take any nonempty interval with closure in $(1,v-1)$, and a nonnegative continuous weight $\psi$ supported in that interval and positive somewhere.
+
+For a segment with no exits and $k$ permanent interior stationary particles, choose $m$ of them. Demand that each of the $m+1$ resulting pieces have length $D_i<T$. Each piece then has only stationary particles by time $T$. Thus the same left erosion rule as in Section 6 is exact, even though $D>T$. The $m$ chosen particles are among the $k$ absorbers. Require $A_1>T$ and $V>vT$.
+
+\subt{Two disjoint ways to improve (4)}
+Put $x=D/T$, $w=v-x>1$. In these configurations:
+\begin{itemize}
+\item If $A_{k+2}\le wT$, the upper event holds and the right target dies by the later observation.
+\item If $A_1\le wT<A_{k+2}$, both targets meet their required survival times and the lower event fails.
+\end{itemize}
+In the scaled variables $k/T^\alpha\to r>0$, the conditional probabilities given $A_1>T$ converge respectively to
+\[
+ \Pp(W+Z_r\le w),\qquad \Pp(W\le w<W+Z_r).
+\]
+Both are strictly positive since $w>1$ and $Z_r$ charges every positive open interval. Convergence is uniform on compact ranges separated from $r=0$ and $w=1$, with a common positive lower bound there, by the same sequence argument as in Section 6.
+
+\subt{Controlling overcounting}
+The number of ways to choose the $m$ particles is at most $\binom{k}{m}$. If we restrict to $k\le R T^\alpha$, weight each successful marking by $(R T^\alpha)^{-m}$. The total weight on any one configuration is then at most one. This lets us bound both event differences from below by marked configurations without having to recognize the entire ordered set of permanent particles.
+\page{9 \quad Positive contributions at the critical scale}
+Choose $x_0$ with $\psi(x_0)>0$. Take $m$ large enough that $x_0/(m+1)<1$ and take an open interval $I$ with compact closure inside $(0,1)$ around $x_0/(m+1)$ so small that $\psi$ is bounded below by a positive constant on all sums of $m+1$ points of $I$.
+
+Use marked configurations as in Section 8, restricting each piece to
+\[
+ D_i/T\in I,\qquad 1<k_i/T^\alpha<2,
+\]
+where $k_i$ counts the permanent particles strictly inside that piece. In particular $k=m+\sum k_i$, and a fixed $R=3(m+1)$ works for $T\ge1$. The sum over all marked configurations before the overcounting correction gives, by independence and (7),
+\[
+ p^m \left(T^\alpha\mathcal M_T(I\times(1,2))\right)^{m+1}.
+\]
+The liminf of $\mathcal M_T(I\times(1,2))$ is strictly positive by (9) and the support of $Y_r$.
+
+For either of the two differences in Section 8, multiplying by the weight and including the external and endpoint tests gives a lower bound by a fixed positive multiple of
+\[
+ p^2 T^\alpha S(T) S(vT)\,(R T^\alpha)^{-m}
+ p^m \left(T^\alpha\mathcal M_T(I\times(1,2))\right)^{m+1}.
+\]
+The powers of $T$ cancel by (2). Thus along every subsequence with limit $Q^v$,
+\[
+ \boxed{\displaystyle\int\psi L\dd x<
+          \int\psi\,\dd Q^v<
+          \int\psi U\dd x .}
+\]
+This leaves a genuine gap between the two comparison predictions. It does not prove that different subsequences yield different answers.
+
+The lower tests use configurations in which every moving particle in the interior has already disappeared by the earlier observation. Configurations with residual movers require additional information. They include the competition for a stationary particle shown in Section 7.
+\page{10 \quad A numerical benchmark at time ratio three}
+Integrate the two bounds in (6) over $1<x<2$ with $v=3$. Here $R_v$ makes no contribution to the convolution. Write $w=x-1$ and
+\[
+ D_0=\frac{a^2}{\Gamma(1-2\alpha)},\qquad
+ D_1=\frac{ac\alpha}{\Gamma(1-\alpha)}.
+\]
+Substitution $z=(x-y)/y$ in the convolution with $R_1$ gives
+\[
+ U(1+w)=K_3 (1+w)^{-2/3}\left(D_0+
+       D_1 w^{2/3}\int_0^1 u^{-1/3}(1+wu)^{-1/3}\dd u\right),
+ \quad L(1+w)=\frac{U(1+w)}{(2-w)^{1/3}}.
+\]
+
+\subt{A positive polynomial enclosure}
+Each of the three factors with a noninteger negative power can be written
+\[
+ (2-z)^{-h}=2^{-h}\sum_{j\ge0}\frac{(h)_j}{j!}\left(\frac z2\right)^j,
+\]
+where $(h)_j$ is the rising factorial, $h=1/3$ or $2/3$, and $z=1-w,1-wu$ or $w$. On the unit square the series inside the prefactor has a remainder in $[0,2^{-n}]$ after degree $n$, since $(h)_j/j!\le1$. Insert lower or upper polynomials in the positive product and integrate their expanded powers exactly. For instance $\int_0^1u^{j-1/3}\dd u=1/(j+2/3)$.
+
+The verifier uses degree 105 and real ball arithmetic for the constants, with rational coefficients for all polynomial operations. The comparison masses satisfy
+\[
+\begin{aligned}
+ 0.0211667304343912491945103
+    &<\int_1^2 L(x)\dd x<0.0211667304343912491945104,\\
+ 0.0240389363531811841584886
+    &<\int_1^2 U(x)\dd x<0.0240389363531811841584887.
+\end{aligned}
+\]
+Together with Section 4 these prove the numerical bounds on page one. Quadrature with the substitution $z=x-y$ in the convolution provides a separate check. The digits here describe the comparison integrals only.
+\page{11 \quad Finite checks and sources}
+\subt{Finite diagnostics}
+The accompanying program compares two exact event calculations on finite deterministic site sets with no three-term arithmetic progression. One method repeatedly takes the next crossing of adjacent live particles. The other sorts all possible pair intersections in advance and discards events with a missing participant. Times doubled are integers. At a first crossing of live trajectories, the two participants have to be adjacent.
+
+For each of two site sets the program enumerates 44,281 interior velocity assignments across all subintervals, weighting a stationary mark by two and either moving mark by three out of eight. It checks the finite prefix and suffix form of (3) and all marking orders in (7). It also compares the two deterministic bounds in (4), and the additional arrival rule when $D\le T$, with direct simulation in 196,830 endpoint tests. The examples in Section 7 are checked separately. These finite checks exercise the argument without making any asymptotic assumption.
+
+\subt{Physical scope}
+The observable concerns repeated observations of a gas, with a fixed initially sampled particle at the origin. It gives extra weight to runs in which this particle persists to the earlier time. The later survivors can still carry information about the removal of that particle. The question asks about this memory at distances comparable to the travel range of a moving particle. The full position and velocity process is outside the claimed results.
+
+\subt{Sources}
+[1] J. Haslegrave, V. Sidoravicius and L. Tournier, \emph{Three-speed ballistic annihilation: Phase transition and universality}, \href{https://arxiv.org/abs/1811.08709v3}{arXiv:1811.08709v3}. See Theorems 1--3 for the transition, first-arrival index and particle densities.
+
+[2] J. Haslegrave and L. Tournier (2020), \emph{Combinatorial universality in three-speed ballistic annihilation}, \href{https://arxiv.org/abs/2004.09119v1}{arXiv:2004.09119v1}. See Theorem 1 on the skyline and Corollary 3 on the first-arrival distance transform.
+
+[3] M. Droz, P.-A. Rey, L. Frachebourg and J. Piasecki, \emph{Ballistic annihilation kinetics for a multi-velocity one-dimensional ideal gas}, \href{https://arxiv.org/abs/cond-mat/9412099}{arXiv:cond-mat/9412099}. See the same-time conditional neighbor probabilities in Section II.
+
+The two-time measure and the partial results here are submitted for review. We have not identified a determination of the missing interval in these works.
+\end{document}
